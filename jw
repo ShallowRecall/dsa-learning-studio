@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# jw = "java wrapper"：数据结构与算法工作区的统一入口（自动寻找 JDK，然后转交给 studio/Studio.java）。
+#
+#   ./jw 01  或  ./jw run 01      运行第 01 课（相当于 java -ea lessons/01_xxx/XxxDemo.java）
+#   ./jw bench 01                 运行第 01 课的基准计时（只有标记了“可计时”的课才有）
+#   ./jw test 04                  编译并判题第 04 课练习（模板没写完会 FAIL，这是预期结果）
+#   ./jw test all                 只检查全部练习模板能否编译
+#   ./jw build                    全量编译检查（课程 + 练习 + 工作台，相当于 go build ./...）
+#   ./jw list                     列出全部课程与练习
+#   ./jw check                    完整性自检（课程清单 / 重置模板 / 插图 / 小测 / 实验室）
+#   ./jw serve [--port 9000]      启动互动学习工作台（等价于 ./studio.sh）
+#   ./jw export ./dist            导出 GitHub Pages 静态站
+#
+# 第一次运行（或 studio/、lib/ 下的 Java 源码有改动时）会先把工作台编译到 .build/studio/，
+# 之后每次直接复用，耗时约等于一个 JVM 的启动时间。
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/find_jdk.sh
+source "$ROOT/scripts/find_jdk.sh"
+
+if ! JAVA_HOME="$(dsa_find_jdk 21)"; then
+  echo "jw: 找不到 JDK 21+。请先安装 JDK（例如 brew install openjdk），或执行 export JAVA_HOME=<JDK 目录>" >&2
+  exit 1
+fi
+export JAVA_HOME
+
+BUILD="$ROOT/.build/studio"
+STAMP="$BUILD/.stamp"
+if [[ ! -f "$STAMP" ]] || [[ -n "$(find "$ROOT/studio" "$ROOT/lib" -name '*.java' -newer "$STAMP" -print -quit 2>/dev/null)" ]]; then
+  mkdir -p "$ROOT/.build"
+  tmp="$(mktemp -d "$ROOT/.build/compile.XXXXXX")"
+  "$JAVA_HOME/bin/javac" -encoding UTF-8 -d "$tmp" "$ROOT"/studio/*.java "$ROOT"/lib/dsa/*.java
+  touch "$tmp/.stamp"
+  # 先编译到临时目录再整体替换：并发调用时不会读到半成品
+  rm -rf "$BUILD"
+  mv "$tmp" "$BUILD"
+fi
+
+exec "$JAVA_HOME/bin/java" -cp "$BUILD" Studio "$@"

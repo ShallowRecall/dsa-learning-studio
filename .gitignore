@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python 脚本（校验、插图）运行时生成的字节码缓存
+__pycache__/
+*.pyc
+
+# jw 按需编译出来的工作台（./jw 会自动重建）
+.build/
+
+# studio 导出的静态站点
+dist/
+
+# IDE 的本机状态
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.local.xml

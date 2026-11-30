@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/lib" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/studio" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/tools" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/01_complexity_analysis" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/02_array_dynamic_array" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/03_linked_list" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/04_stack" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/05_queue_deque" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/06_hash_table" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/07_recursion_divide_conquer" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/08_sorting" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/09_binary_search" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/10_binary_tree" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/11_bst_balanced_tree" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/12_heap_priority_queue" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/13_graph_traversal" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/14_shortest_path_union_find" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/15_trie_string_matching" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/16_greedy_backtracking" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/17_dynamic_programming" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/lessons/18_capstone_hot_system" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/01_complexity_analysis" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/02_array_dynamic_array" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/03_linked_list" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/04_stack" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/05_queue_deque" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/06_hash_table" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/07_recursion_divide_conquer" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/08_sorting" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/09_binary_search" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/10_binary_tree" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/11_bst_balanced_tree" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/12_heap_priority_queue" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/13_graph_traversal" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/14_shortest_path_union_find" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/15_trie_string_matching" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/16_greedy_backtracking" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/17_dynamic_programming" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/exercises/18_capstone_hot_system" isTestSource="true" />
+      <excludeFolder url="file://$MODULE_DIR$/studio/stubs" />
+      <excludeFolder url="file://$MODULE_DIR$/.build" />
+    </content>
+  </component>
+</module>

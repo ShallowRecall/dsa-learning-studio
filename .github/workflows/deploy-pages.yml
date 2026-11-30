@@ -1,0 +1,70 @@
+name: Verify DSA Workspace, Export & Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify, Export Static Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 课程适配 Java 21+：./jw 会通过 JAVA_HOME 找到它。Go 只用于对照台片段的编译检查。
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Go for snippet verification
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Setup Node for curriculum and docs checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 一条命令跑完全部检查：编译、重置模板、输出与标注逐行比对、练习模板必败、
+      # 对照/小测片段、六语言片段编译（缺工具的语言自动跳过）、讲义渲染、完整性自检、自带测试、基准计时
+      - name: Verify everything
+        run: ./scripts/verify_all.sh
+
+      - name: Export static site bundle
+        run: ./studio.sh -export ./dist
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
