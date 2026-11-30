@@ -32,8 +32,11 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ["java", "kotlin", "python", "js", "cpp", "go"]
 GRADLE_CACHE = Path.home() / ".gradle/caches/modules-2/files-2.1"
 
+# 片段用到的标准设施都要在这里显式列出，不能指望其他头的传递包含：
+# macOS 的 libc++ 里 <algorithm>、<string> 等许多头都会间接带上 <chrono>，所以本地能编译通过；
+# Linux 的 libstdc++ 不会（GitHub Actions 上报 no member named 'chrono' in namespace 'std'）
 CPP_HEADERS = [
-    "algorithm", "array", "bitset", "climits", "cmath", "cstring", "deque", "functional", "iostream", "list",
+    "algorithm", "array", "bitset", "chrono", "climits", "cmath", "cstring", "deque", "functional", "iostream", "list",
     "map", "numeric", "queue", "set", "stack", "string", "tuple", "unordered_map", "unordered_set", "utility", "vector",
 ]
 GO_IMPORTS = {
